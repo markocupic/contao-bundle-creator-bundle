@@ -56,9 +56,8 @@ class FileStorage
 
     protected int $intIndex = -1;
 
-    public function __construct(
-        private readonly Environment $twig,
-    ) {
+    public function __construct(private readonly Environment $twig)
+    {
     }
 
     /**
@@ -134,6 +133,7 @@ class FileStorage
             }
 
             $this->addFile($file->getRealPath(), Path::join($targetPath, $relPath), $forceOverride);
+
             $arrFiles[] = Path::join($targetPath, $relPath);
         }
 
@@ -296,6 +296,7 @@ class FileStorage
                     if (empty($this->storage[$this->intIndex]['source'])) {
                         continue;
                     }
+
                     $file = new \SplFileObject($this->storage[$this->intIndex]['source'], 'rb'); // 'rb' = read binary safe
                     if ($file->getExtension() === $extension) {
                         $blnReplace = true;

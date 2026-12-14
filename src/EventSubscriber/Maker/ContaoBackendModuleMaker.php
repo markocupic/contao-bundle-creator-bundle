@@ -56,7 +56,9 @@ final class ContaoBackendModuleMaker extends AbstractMaker
         $this->tagStorage->set('modelclassname', (string) $strAdapter->asContaoModelClassName((string) $this->input->dcatable));
         $this->tagStorage->set('backendmoduletype', (string) $this->input->backendmoduletype);
         $this->tagStorage->set('backendmodulecategory', (string) $this->input->backendmodulecategory);
+
         $arrLabel = $stringUtilAdapter->deserialize($this->input->backendmoduletrans, true);
+
         $this->tagStorage->set('backendmoduletrans_0', $arrLabel[0]);
         $this->tagStorage->set('backendmoduletrans_1', $arrLabel[1]);
     }

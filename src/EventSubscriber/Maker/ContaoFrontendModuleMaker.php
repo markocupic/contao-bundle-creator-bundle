@@ -41,7 +41,6 @@ final class ContaoFrontendModuleMaker extends AbstractMaker
 
         /** @var Str $strAdapter */
         $strAdapter = $this->framework->getAdapter(Str::class);
-
         $stringUtilAdaper = $this->framework->getAdapter(StringUtil::class);
 
         $toplevelnamespace = $strAdapter->asClassName((string) $this->input->vendorname);
@@ -52,7 +51,9 @@ final class ContaoFrontendModuleMaker extends AbstractMaker
         $this->tagStorage->set('frontendmoduleclassname', $frontendmoduleclassname);
         $this->tagStorage->set('frontendmoduletype', (string) $this->input->frontendmoduletype);
         $this->tagStorage->set('frontendmodulecategory', (string) $this->input->frontendmodulecategory);
+
         $arrLabel = $stringUtilAdaper->deserialize($this->input->frontendmoduletrans, true);
+
         $this->tagStorage->set('frontendmoduletrans_0', $arrLabel[0]);
         $this->tagStorage->set('frontendmoduletrans_1', $arrLabel[1]);
     }

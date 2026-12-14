@@ -46,8 +46,10 @@ final class CustomRouteMaker extends AbstractMaker
             strtolower($this->input->vendorname),
             strtolower($this->input->repositoryname),
         );
+
         $subject = preg_replace('/-bundle$/', '', $subject);
         $routeId = preg_replace('/-/', '_', $subject);
+
         $this->tagStorage->set('routeid', $routeId);
         $this->tagStorage->set('twignamespace', $strAdapter->asTwigNameSpace((string) $this->input->vendorname, (string) $this->input->repositoryname));
     }

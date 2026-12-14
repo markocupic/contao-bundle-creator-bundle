@@ -68,6 +68,7 @@ final class AlterRootComposerJsonMaker extends AbstractMaker
             }
 
             $objRepositories->type = 'path';
+
             $objRepositories->url = \sprintf(
                 'vendor/%s/%s',
                 $this->input->vendorname,
@@ -84,6 +85,7 @@ final class AlterRootComposerJsonMaker extends AbstractMaker
 
         if ('vcs-github' === $this->input->rootcomposerextendrepositorieskey) {
             $objRepositories->type = 'vcs';
+
             $objRepositories->url = \sprintf(
                 'https://github.com/%s/%s',
                 $this->input->vendorname,
@@ -104,6 +106,7 @@ final class AlterRootComposerJsonMaker extends AbstractMaker
         if (!empty(trim((string) $this->input->composerpackageversion))) {
             $version = trim((string) $this->input->composerpackageversion);
         }
+
         $objJSON->require->{\sprintf('%s/%s', $this->input->vendorname, $this->input->repositoryname)} = $version;
         $this->message->addInfo('Extended the require section in the root composer.json. Please check!');
         $blnModified = true;
