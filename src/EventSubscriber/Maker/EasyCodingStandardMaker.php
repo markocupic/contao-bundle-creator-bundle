@@ -75,11 +75,8 @@ final class EasyCodingStandardMaker extends AbstractMaker
 
         $objComposer = json_decode($content);
 
-        // Add config.allow-plugins.dealerdirect/phpcodesniffer-composer-installer to composer.json
-        $objComposer->config->{'allow-plugins'}->{'dealerdirect/phpcodesniffer-composer-installer'} = true;
-
         // Add scripts.cs-fixer to composer.json
-        $objComposer->scripts->{'cs-fixer'} = '@php tools/ecs/vendor/bin/ecs check config/ contao/ src/ templates/ tests/ --config tools/ecs/config/default.php --fix --ansi';
+        $objComposer->scripts->{'cs-fixer'} = '@php tools/ecs/vendor/bin/ecs check --config tools/ecs/config/default.php --fix --ansi';
 
         // Encode and save composer.json
         $content = json_encode($objComposer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
