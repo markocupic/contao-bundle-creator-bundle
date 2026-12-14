@@ -26,6 +26,7 @@ class TagStorageTest extends ContaoTestCase
     {
         parent::setUp();
         System::setContainer($this->getContainerWithContaoConfiguration());
+
         $this->tagStorage = new TagStorage();
     }
 
@@ -37,8 +38,10 @@ class TagStorageTest extends ContaoTestCase
     public function testGetAll(): void
     {
         $this->assertSame([], $this->tagStorage->getAll());
+
         $this->tagStorage->set('foo', 'bar');
         $this->tagStorage->set('Louis', 'XIV');
+
         $this->assertSame(['foo' => 'bar', 'Louis' => 'XIV'], $this->tagStorage->getAll());
     }
 
@@ -50,6 +53,7 @@ class TagStorageTest extends ContaoTestCase
         $this->tagStorage->set('foo', 'bar');
         $this->assertSame('bar', $this->tagStorage->get('foo'));
         $this->expectException(\Exception::class);
+
         $this->tagStorage->get('bar');
     }
 
@@ -65,6 +69,7 @@ class TagStorageTest extends ContaoTestCase
         $this->tagStorage->set('foo', 'bar');
         $this->tagStorage->set('Louis', 'XIV');
         $this->tagStorage->remove('Louis');
+
         $this->assertTrue(['foo' => 'bar'] === $this->tagStorage->getAll());
         $this->assertTrue(false === $this->tagStorage->has('Louis'));
         $this->assertTrue(true === $this->tagStorage->has('foo'));
@@ -75,7 +80,9 @@ class TagStorageTest extends ContaoTestCase
     {
         $this->tagStorage->set('foo', 'bar');
         $this->tagStorage->set('Louis', 'XIV');
+
         $this->assertTrue(2 === \count($this->tagStorage->getAll()));
+
         $this->tagStorage->removeAll();
         $this->assertTrue(0 === \count($this->tagStorage->getAll()));
     }

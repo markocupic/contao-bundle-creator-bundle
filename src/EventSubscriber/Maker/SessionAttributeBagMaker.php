@@ -45,6 +45,7 @@ final class SessionAttributeBagMaker extends AbstractMaker
         $this->tagStorage->set('servicerepositorynamekey', $strAdapter->asSnakeCase(strtolower((string) $this->input->repositoryname)));
 
         $strRootKey = str_replace('Bundle', '', $this->tagStorage->get('toplevelnamespace').$this->tagStorage->get('sublevelnamespace'));
+
         $this->tagStorage->set('friendlyconfigurationrootkey', $strAdapter->asSnakeCase($strRootKey));
 
         $this->tagStorage->set('sessionAttributeName', $strAdapter->asSessionAttributeName(\sprintf('%s_%s', $this->input->vendorname, str_replace('bundle', '', $this->input->repositoryname))));

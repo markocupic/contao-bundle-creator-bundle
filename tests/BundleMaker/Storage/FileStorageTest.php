@@ -47,6 +47,7 @@ class FileStorageTest extends ContaoTestCase
         // Set the default and custom template paths
         Skeleton::setDefaultPath(sys_get_temp_dir().\DIRECTORY_SEPARATOR.'skeleton');
         Skeleton::setCustomTemplatePath(sys_get_temp_dir().\DIRECTORY_SEPARATOR.'custom_skeleton');
+
         $fs = new Filesystem();
         $fs->mkdir(Skeleton::getDefaultPath());
         $fs->mkdir(Skeleton::getCustomTemplatePath());
@@ -104,6 +105,7 @@ class FileStorageTest extends ContaoTestCase
 
         // Do not allow overwriting files
         $this->expectException(\Exception::class);
+
         $this->fileStorage->addFile($this->tmpSourceFile1, $this->tmpTargetFile);
     }
 
@@ -119,6 +121,7 @@ class FileStorageTest extends ContaoTestCase
 
         // Do not allow overwriting files
         $this->expectException(\Exception::class);
+
         $this->fileStorage->addFileFromString($this->tmpTargetFile, $content);
     }
 
@@ -177,6 +180,7 @@ class FileStorageTest extends ContaoTestCase
     public function testSendFilePointerNotSetException(): void
     {
         $this->expectException(\Exception::class);
+
         $this->fileStorage->removeAll()->appendContent('Foo');
     }
 
@@ -221,6 +225,7 @@ class FileStorageTest extends ContaoTestCase
     {
         $fs = new Filesystem();
         $fs->dumpFile($this->tmpSourceFile1, 'Hello, {{ name }}!');
+
         $this->tagStorage->set('name', 'John Doe');
         $content = $this->fileStorage->getTagReplacedContentFromFilePath($this->tmpSourceFile1, $this->tagStorage);
         $this->assertSame('Hello, John Doe!', $content);
@@ -236,6 +241,7 @@ class FileStorageTest extends ContaoTestCase
         // Test that getTagReplacedContentFromFilePath returns raw content if no tags are found.
         $fs = new Filesystem();
         $fs->dumpFile($this->tmpSourceFile1, 'Plain text content.');
+
         $content = $this->fileStorage->getTagReplacedContentFromFilePath($this->tmpSourceFile1, $this->tagStorage);
         $this->assertSame('Plain text content.', $content);
 

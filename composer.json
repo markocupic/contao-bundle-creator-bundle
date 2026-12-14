@@ -65,9 +65,7 @@
         "allow-plugins": {
             "contao/manager-plugin": false,
             "contao-components/installer": false,
-            "php-http/discovery": false,
-            "contao-community-alliance/composer-plugin": true,
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "php-http/discovery": false
         },
         "policy": {
             "advisories": {

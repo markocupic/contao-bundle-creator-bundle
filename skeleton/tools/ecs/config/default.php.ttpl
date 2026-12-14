@@ -2,26 +2,39 @@
 
 declare(strict_types=1);
 
+use Contao\EasyCodingStandard\Fixer\CommentLengthFixer;
 use Contao\EasyCodingStandard\Set\SetList;
 use PhpCsFixer\Fixer\Comment\HeaderCommentFixer;
+use PhpCsFixer\Fixer\Whitespace\MethodChainingIndentationFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 use Symplify\EasyCodingStandard\ValueObject\Option;
 
+// Only check the directories that exist in this bundle
+$paths = array_filter(
+    [
+        __DIR__.'/../../../config',
+        __DIR__.'/../../../contao',
+        __DIR__.'/../../../src',
+        __DIR__.'/../../../templates',
+        __DIR__.'/../../../tests',
+    ],
+    'is_dir',
+);
+
 return ECSConfig::configure()
-	->withSets([SetList::CONTAO])
-	->withPaths([
-		__DIR__ . '/../../src',
-	])
-	->withSkip([
-		\Contao\EasyCodingStandard\Fixer\CommentLengthFixer::class          => ['*.php'],
-		\PhpCsFixer\Fixer\Whitespace\MethodChainingIndentationFixer::class  => [
-			'*/DependencyInjection/Configuration.php',
-		],
-	])
-	->withRootFiles()
-	->withParallel()
-	->withSpacing(Option::INDENTATION_SPACES, "\n")
-	->withConfiguredRule(HeaderCommentFixer::class, [
+    ->withSets([SetList::CONTAO])
+    ->withPaths(array_values($paths))
+    ->withSkip([
+        CommentLengthFixer::class => ['*.php'],
+        MethodChainingIndentationFixer::class => [
+            '*/DependencyInjection/Configuration.php',
+        ],
+    ])
+    ->withRootFiles()
+    ->withParallel()
+    ->withSpacing(Option::INDENTATION_SPACES, "\n")
+    ->withConfiguredRule(HeaderCommentFixer::class, [
         'header' => "{{ ecsphpdoc }}",
-	])
-	->withCache(sys_get_temp_dir() . '/ecs/{{ vendorname }}/{{ repositoryname }}');
+    ])
+    ->withCache(sys_get_temp_dir().'/ecs/{{ vendorname }}/{{ repositoryname }}')
+;

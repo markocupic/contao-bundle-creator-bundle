@@ -72,11 +72,13 @@ final class ComposerJsonMaker extends AbstractMaker
         if (!isset($objComposer->authors) && !\is_array($objComposer->authors)) {
             $objComposer->authors = [];
         }
+
         $authors = new \stdClass();
         $authors->name = $this->input->composerauthorname;
         $authors->email = $this->input->composerauthoremail;
         $authors->homepage = $this->input->composerauthorwebsite;
         $authors->role = 'Developer';
+
         $objComposer->authors[] = $authors;
 
         // Support

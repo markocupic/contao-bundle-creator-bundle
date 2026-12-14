@@ -57,6 +57,7 @@ final class AddStandardTagsMaker extends AbstractMaker
 
         // Phpdoc
         $strPhpdoc = $this->fileStorage->getTagReplacedContentFromFilePath(\sprintf('%s/partials/phpdoc.twig.ttpl', $this->skeletonPath), $this->tagStorage);
+
         $this->tagStorage->set('phpdoc', rtrim($strPhpdoc, " \t\n\r\0\x0B"));
         $this->tagStorage->set('ecsphpdoc', Str::generatePhpDocStringForECS($strPhpdoc));
     }
